@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.6.0
+
+### Minor Changes
+
+- 7635c2d: Preserve allocated `sandboxId` when `createSandbox()` fails during handle initialization, propagate command cancellation and deadlines through Boat/Sandboxer env and stdin staging, and add per-provider `apiUrl`, `sandboxUrl`, and `previewUrl` options to `e2b()`.
+- cc9b440: Export `validateCreateOptions(provider, options?)` to validate create options without allocating a sandbox, add `deleteTemplate(provider, templateId)` for E2B and Modal, and add `from: "sandbox"` to `box.start()` port and HTTP readiness checks.
+
+### Patch Changes
+
+- 4d03f74: Poll `GET /v2/box/{id}` during Upstash Box snapshot restores until `creating` clears, skip `creating`/`error` boxes in `list()`, and preserve `sandboxId` on live metadata failures and 300 s boot timeouts.
+- 88d49a5: Support Microsandbox Cloud's `"performance"` compute tier alongside the `"standard"` alias when decoding sandbox responses, validating `computeType`, and scoping `list()` / `find()`.
+- adfb9ba: Simplify file helper, process, MCP, and CLI internals and fix edge-case handling in file copy/move/append, process stop/wait, MCP batch/stdio handling, and CLI JSON/TOML parsing.
+
 ## 1.5.0
 
 ### Minor Changes
